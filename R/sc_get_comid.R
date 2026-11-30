@@ -17,7 +17,7 @@
 #' @param chunk_size Number of points to send per batch request. Default is
 #'   1000.
 #' @param feature_id_field Name of the feature attribute to return as the COMID.
-#'   Default is `"FEATUREID"`.
+#'   Default is `"featureid"`. Field matching is case-insensitive.
 #' @param verbose Logical; print progress messages for each chunk. Default is
 #'   `TRUE`.
 #' @param crs Optional CRS for the input points when a `data.frame` is supplied
@@ -48,11 +48,11 @@ sc_get_comid <- function(
     points_sf,
     service_layer_url = paste0(
       "https://watersgeo.epa.gov/arcgis/rest/services/",
-      "NHDPlus_NP21/Catchments_NP21_Simplified/MapServer/0"
+      "NHDPlus/NHDPlus/MapServer/6"
     ),
     layer_id = NULL,
     chunk_size = 1000,
-    feature_id_field = "FEATUREID",
+    feature_id_field = "featureid",
     verbose = TRUE,
     crs = NULL,
     coords = NULL
@@ -124,6 +124,10 @@ sc_get_comid <- function(
       httr2::req_perform() |>
       httr2::resp_body_json(simplifyVector = TRUE)
   }, error = function(e) NULL)
+  if (!is.null(meta$error)) {
+    stop(sprintf("ArcGIS layer error %s: %s (%s)", meta$error$code,
+                 meta$error$message, meta_url), call. = FALSE)
+  }
   
   sr_wkid <- NULL
   if (!is.null(meta)) {
@@ -177,6 +181,10 @@ sc_get_comid <- function(
       NULL
     })
     
+    if (!is.null(resp$error)) {
+      stop(sprintf("ArcGIS query error %s in chunk %d: %s", resp$error$code,
+                   i, resp$error$message), call. = FALSE)
+    }
     if (is.null(resp) || is.null(resp$features) || length(resp$features) == 0) {
       out_list[[i]] <- tibble::tibble(
         .pt_row_internal = idx[[i]],
@@ -219,11 +227,12 @@ sc_get_comid <- function(
       integer(1)
     )
     
-    matched_featureid <- if (nrow(polys_sf) > 0 && feature_id_field %in% names(polys_sf)) {
-      polys_sf[[feature_id_field]][match_feat]
-    } else {
-      rep(NA_integer_, length(match_feat))
+    field <- match(tolower(feature_id_field), tolower(names(attrs)))
+    if (is.na(field)) {
+      stop(sprintf("ArcGIS response lacks the requested COMID field '%s'.",
+                   feature_id_field), call. = FALSE)
     }
+    matched_featureid <- attrs[[field]][match_feat]
     
     out_list[[i]] <- tibble::tibble(
       .pt_row_internal = chunk_pts$.pt_row_internal,
