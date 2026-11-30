@@ -1,3 +1,8 @@
+# StreamCatTools (development version)
+
+- `sc_get_data()` now identifies malformed selectors and empty metric results, and warns when only some requested COMIDs are returned.
+- `sc_get_comid()` fixes issues with underlying service and empty responses
+
 # StreamCatTools 0.12.0
 
 -   Replaced `sc_get_comid` with a new REST service implementation using

@@ -108,9 +108,11 @@ sc_get_data <- function(comid = NULL,
     stop('Must provide at a minimum valid comid, metric and aoi to the function')
   }
   # Collapse vectors into a single string separated by a comma.
-  if (!is.null(comid)){
-    # This handles numeric vectors, character vectors, lists, or "100,200,300" strings
-    comid_vec <- .parse_comids(comid)
+  selector <- if (identical(tolower(as.character(conus)), "true")) "conus" else if (!is.null(region)) "region" else if (!is.null(state)) "state" else if (!is.null(county)) "county" else "comid"
+  selected <- switch(selector, region = region, state = state, county = county,
+                     conus = conus, comid = comid)
+  if (selector == "comid") {
+    comid_vec <- .sc_request_ids(comid)
 
     if (isTRUE(validate)) {
       is_valid_comid(comid_vec)
@@ -118,9 +120,16 @@ sc_get_data <- function(comid = NULL,
 
     # Collapse to the API's comma-separated form
     comid <- paste(comid_vec, collapse = ",")
-  # declare global variables to satisfy R CMD check where needed
-  
-
+    selected <- comid_vec
+  } else {
+    comid <- NULL
+    tokens <- trimws(unlist(strsplit(as.character(selected), ",", fixed = TRUE)))
+    if (selector == "region" && !all(grepl("^Region[0-9]{2}[A-Z]?$", tokens)))
+      stop("Invalid region: ", paste(tokens, collapse = ", "), ". Use full names such as 'Region01'.", call. = FALSE)
+    if (selector == "state" && !all(tokens %in% c(setdiff(datasets::state.abb, c("AK", "HI")), "DC")))
+      stop("Invalid StreamCat state: ", paste(tokens, collapse = ", "), ". Use a CONUS state abbreviation.", call. = FALSE)
+    if (selector == "county" && !all(grepl("^[0-9]{5}$", tokens)))
+      stop("Invalid county: ", paste(tokens, collapse = ", "), ". Use a five-digit county FIPS code.", call. = FALSE)
   }
   # Collapse other vectors into comma-separated strings
   metric <- paste(metric, collapse = ",")
@@ -189,20 +198,41 @@ sc_get_data <- function(comid = NULL,
     message("An error occurred during req_perform(); the service may be down or function parameters may be mis-specified: ", e$message)
     return(NULL)
   })
-  # Return a data frame if success
-  if (exists("df") && !is.null(df)){
-    # Return a data frame
-      if (is.null(countOnly)){
-        df <- df$items  |> 
-          dplyr::select(comid, dplyr::everything())
-        return(df)
-      } else return(df$items)
-    if (is.null(countOnly)){
-      df <- df$items  |> 
-        dplyr::select(comid, dplyr::everything())
-      return(df)
-    } else return(df$items)
+  if (is.null(df)) return(NULL)
+  .sc_metric_rows(df, selector, selected, countOnly)
+}
+
+.sc_request_ids <- function(x) {
+  x <- unlist(x, use.names = FALSE)
+  if (is.numeric(x)) x <- format(x, scientific = FALSE, trim = TRUE)
+  ids <- trimws(unlist(strsplit(as.character(x), ",", fixed = TRUE)))
+  bad <- is.na(ids) | !grepl("^[0-9]+$", ids)
+  if (!length(ids) || any(bad)) {
+    stop("Expected numeric COMID(s); invalid input: ",
+         paste(unique(ids[bad]), collapse = ", "), call. = FALSE)
   }
+  sub("^0+(?=[0-9])", "", ids, perl = TRUE)
+}
+
+.sc_metric_rows <- function(response, selector, selected, countOnly) {
+  if (!is.list(response) || !"items" %in% names(response))
+    stop("Unexpected StreamCat response: missing 'items'.", call. = FALSE)
+  rows <- response$items
+  label <- paste0(selector, " = ", paste(selected, collapse = ", "))
+  if (!length(rows) || (is.data.frame(rows) && !nrow(rows))) {
+    stop("No StreamCat records returned for ", label, ".", call. = FALSE)
+  }
+  if (identical(tolower(as.character(countOnly)), "true")) return(rows)
+  if (!is.data.frame(rows) || !"comid" %in% names(rows)) {
+    stop("StreamCat returned no usable metric rows for ", label,
+         ". Check the selector, metric and AOI.", call. = FALSE)
+  }
+  if (selector == "comid") {
+    missing <- setdiff(selected, .sc_request_ids(rows$comid))
+    if (length(missing)) warning("No StreamCat records returned for COMID(s): ",
+                                 paste(missing, collapse = ", "), call. = FALSE)
+  }
+  rows[c("comid", setdiff(names(rows), "comid"))]
 }
 
 
