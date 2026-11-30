@@ -7,10 +7,10 @@
 sc_get_comid(
   points_sf,
   service_layer_url = paste0("https://watersgeo.epa.gov/arcgis/rest/services/",
-    "NHDPlus_NP21/Catchments_NP21_Simplified/MapServer/0"),
+    "NHDPlus/NHDPlus/MapServer/6"),
   layer_id = NULL,
   chunk_size = 1000,
-  feature_id_field = "FEATUREID",
+  feature_id_field = "featureid",
   verbose = TRUE,
   crs = NULL,
   coords = NULL
@@ -31,7 +31,7 @@ trimming any trailing slash.}
 1000.}
 
 \item{feature_id_field}{Name of the feature attribute to return as the COMID.
-Default is `"FEATUREID"`.}
+Default is `"featureid"`. Field matching is case-insensitive.}
 
 \item{verbose}{Logical; print progress messages for each chunk. Default is
 `TRUE`.}
