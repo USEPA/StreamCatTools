@@ -1,5 +1,15 @@
 context("Test that sc_get_nlcd is pulling in StreamCat API data")
 
+test_that("sc_get_nlcd validates every year before querying", {
+  testthat::local_mocked_bindings(sc_get_data = function(metric, ...) metric)
+  for (years in list(c("2019", "2020"), "2019, 2020")) {
+    expect_error(sc_get_nlcd(year = years), "Invalid NLCD year: 2020.*2016, 2019")
+  }
+  metrics <- strsplit(sc_get_nlcd(year = "2016, 2019"), ",", fixed = TRUE)[[1]]
+  expect_length(metrics, 32L)
+  expect_setequal(sub(".*([0-9]{4})$", "\\1", metrics), c("2016", "2019"))
+})
+
 
 test_that("sc_get_nlcd for a sample COMID returns a data frame", {
   testthat::skip_on_cran()

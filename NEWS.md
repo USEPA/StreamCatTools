@@ -1,8 +1,11 @@
 # StreamCatTools (development version)
 
+- `sc_get_data()` and `lc_get_data()` now accept state abbreviations regardless of case, including in multi-state requests.
+
 - `lc_get_nni()` and `sc_get_nni()` no longer report a metric-name mismatch when the response contains the NNI metrics missing from the API catalog.
 - `sc_get_data()` now identifies malformed selectors and empty metric results, and warns when only some requested COMIDs are returned.
 - `sc_get_comid()` fixes issues with underlying service and empty responses
+- `sc_get_nlcd()` rejects requests containing any unsupported year and lists all supported years, including 2016.
 
 # StreamCatTools 0.12.0
 
