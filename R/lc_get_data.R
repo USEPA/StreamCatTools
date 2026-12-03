@@ -22,7 +22,7 @@
 #' 
 #' @param state Return metric information for COMIDs within a specific state. Use a state's abbreviation to
 #' query for a given state. One of \code{comid}, \code{county}, \code{state}, or \code{region} is required unless \code{conus='true'}. 
-#' If specified \emph{and valid}, \code{comid} and \code{county} are ignored. \emph{Case-sensitive}.
+#' If specified \emph{and valid}, \code{comid} and \code{county} are ignored. State abbreviations are case-insensitive.
 #' Syntax: state=<state1>,<state2>
 #'
 #' @param county Return metric information for COMIDs within a specific county.
@@ -111,9 +111,7 @@ lc_get_data <- function(comid = NULL,
   }
   metric <- paste(metric, collapse = ",")
   aoi <- paste(aoi, collapse = ",")
-  if (!is.null(state)){
-    state <- paste(state, collapse = ",")
-  }
+  state <- .normalize_state(state)
   if (!is.null(county)){
     county <- paste(county, collapse = ",")
   }
