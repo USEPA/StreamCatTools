@@ -142,8 +142,8 @@ knitr::kable(
   my_data,
   format = "latex",
   caption = "Example of metric names returned by the sc_get_metric_names function.",
-  col.names = c("Category", "Metric", "AOI"),
-  align = "lll"
+  col.names = c("Category", "Metric", "AOI", "Short name"),
+  align = c("l", "l", "l", "p{0.30\\textwidth}")
 )   
 ```
 

@@ -55,7 +55,7 @@ R packages for watershed science usually cover one of three tasks: network navig
 
 # Package Overview
 
-`StreamCatTools` is a lightweight R interface to the StreamCat API. The package allows for metadata discovery, metric lookup, and data retrieval using `httr2` [@wickham2025httr2]. The core functions retrieve variables at multiple AOIs: catchment (cat), watershed (ws), riparian catchment (catrp100), riparian watershed (wsrp100), and an other category for non-standard metrics Figure. They also support National Land Cover Database (NLCD) [@NLCD] and National Nutrient Inventory (NNI) [@nutinventory] time-series products. The basic functionality and workflow is captured in \ref{fig:flowchart}.
+`StreamCatTools` is a lightweight R interface to the StreamCat API. The package allows for metadata discovery, metric lookup, and data retrieval using `httr2` [@wickham2025httr2]. The core functions retrieve variables at multiple AOIs: catchment (cat), watershed (ws), riparian catchment (catrp100), riparian watershed (wsrp100), and an other category for non-standard metrics. They also support National Land Cover Database (NLCD) [@NLCD] and National Nutrient Inventory (NNI) [@nutinventory] time-series products. The basic functionality and workflow is captured in figure \ref{fig:flowchart}.
 
 \begin{figure}
 
@@ -156,36 +156,36 @@ Users can also filter available metrics by year, category, dataset, and AOI usin
 ``` r
 metrics <- sc_get_metric_names(category = c('Deposition','Climate'),
                                aoi=c('Cat','Ws'))
-my_data <- head(metrics[,c('Category','Metric','AOI')],10)
+my_data <- head(metrics[,c('Category','Metric','AOI','Short_Name')],10)
 ```
 
 \begin{table}
 
 \caption{\label{tab:metrics-table}Example of metric names returned by the sc\_get\_metric\_names function.}
 \centering
-\begin{tabular}[t]{l|l|l}
+\begin{tabular}[t]{l|l|l|p{0.30\textwidth}}
 \hline
-Category & Metric & AOI\\
+Category & Metric & AOI & Short name\\
 \hline
-Climate & bfi[AOI] & Cat, Ws\\
+Climate & bfi[AOI] & Cat, Ws & Base Flow Index\\
 \hline
-Deposition & inorgnwetdep[Year][AOI] & Cat, Ws\\
+Deposition & inorgnwetdep[Year][AOI] & Cat, Ws & Mean Annual Precipitation-Weighted Nitrogen\\
 \hline
-Deposition & nh4[Year][AOI] & Cat, Ws\\
+Deposition & nh4[Year][AOI] & Cat, Ws & Mean annual Precipitation-Weighted NH4 Mean\\
 \hline
-Deposition & no3[Year][AOI] & Cat, Ws\\
+Deposition & no3[Year][AOI] & Cat, Ws & Mean Annual Precipitation-Weighted NO3 Mean\\
 \hline
-Climate & precip8110[AOI] & Cat, Ws\\
+Climate & precip8110[AOI] & Cat, Ws & 30-year Mean Annual Precipitation\\
 \hline
-Climate & precip9120[AOI] & Cat, Ws\\
+Climate & precip9120[AOI] & Cat, Ws & 30-year Mean Annual Precipitation\\
 \hline
-Climate & precip[Year][AOI] & Cat, Ws\\
+Climate & precip[Year][AOI] & Cat, Ws & Mean Precipitation\\
 \hline
-Deposition & sn[Year][AOI] & Cat, Ws\\
+Deposition & sn[Year][AOI] & Cat, Ws & Annual Mean Sulfur and Nitrogen Wet Deposition\\
 \hline
-Climate & tmax8110[AOI] & Cat, Ws\\
+Climate & tmax8110[AOI] & Cat, Ws & 30-year Average Annual Normal Maximum Air Temperature\\
 \hline
-Climate & tmax9120[AOI] & Cat, Ws\\
+Climate & tmax9120[AOI] & Cat, Ws & 30-year Average Annual Normal Maximum Air Temperature\\
 \hline
 \end{tabular}
 \end{table}
@@ -234,9 +234,6 @@ df <- sc_get_params(param='county') |>
 
 
 ``` r
-# State-wide watershed queries are large; run the live call once, then
-# cache to disk so subsequent knits read the cache instead of
-# re-hitting (or stalling on) the API. Commit the .rds alongside paper.Rmd.
 ct_cache <- "clay_agkffact_CT_ws.rds"
 if (file.exists(ct_cache)) {
   df <- readRDS(ct_cache)
@@ -370,7 +367,7 @@ ws <- lc_get_watershed(comid = 19334077, huc2 = "01",
 \caption{NLCD land cover proportions with an example lake watershed.}\label{fig:landcover}
 \end{figure}
 
-Functions for plotting NNI metrics and time-series exploration for nitrogen and phosphorus budgets are also included [@MarkleyNNI], enabling \ref{fig:NNI}.
+Functions for plotting NNI metrics and time-series exploration for nitrogen and phosphorus budgets are also included [@MarkleyNNI] shown in figure \ref{fig:NNI}.
 
 
 ``` r
@@ -387,7 +384,7 @@ sc_plotnni(comid = com, include.nue = TRUE)
 
 }
 
-\caption{Annual time series of nitrogen and phosphorus budget data for the Mississippi-Atchafalaya River Basin.}\label{fig:NNI}
+\caption{Annual time series of nitrogen and phosphorus budget data for the Mississippi-Atchafalaya River Basin. Hatched bar segments indicate estimated inputs; solid segments indicate non-estimated inputs.}\label{fig:NNI}
 \end{figure}
 
 Future development includes plotting functions and additional metrics. A complementary package, `StreamCatR` is also being developed to allow users to process their own landscape metrics to hydrologic frameworks with network topology. This supports a broader objective of making national-scale watershed data more accessible and reproducible for management and research applications. 
