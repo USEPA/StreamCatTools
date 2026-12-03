@@ -207,8 +207,7 @@ lc_plotnni <- function(comid, include.nue = FALSE){
     ggpattern::geom_bar_pattern(data = nwsin, 
                      aes(x=year,y=value, fill=metric, 
                          pattern=factor(estimated, levels=c(TRUE,FALSE),
-                                        labels=c('Estimated','Non-Estimated'))),
-                     pattern = ifelse(nwsin$estimated, 'stripe','none'),
+                                        labels=c('Estimated','Non-estimated'))),
                      pattern_color='white',
                      pattern_density=0.05, 
                      pattern_fill = 'white', 
@@ -216,10 +215,10 @@ lc_plotnni <- function(comid, include.nue = FALSE){
                      pattern_spacing=0.025,
                      stat='identity', position='stack', 
                      pattern_size=0.05) +
-    labs(title = 'Nitrogen (million kg)',
+    labs(title = 'Nitrogen (million kg/year)',
          y = "Budget",
          x = " ") +
-    scale_fill_manual(values=colorsn,
+    scale_fill_manual(name=NULL, values=colorsn,
                       labels = c('ff' = 'Farm Fertilizer',
                                  'uf' = 'Urban Fertilizer',
                                  'cf' = 'Crop N-Fixation',
@@ -247,23 +246,21 @@ lc_plotnni <- function(comid, include.nue = FALSE){
     theme_bw() + 
     theme(plot.title = element_text(size=9, face="bold"), 
           axis.title.y = element_text(size=9), 
-          legend.background = element_rect(fill="white", colour = "black"), 
-          legend.title = element_blank())
+          legend.background = element_rect(fill="white", colour = "black"))
   
   #create p bar plot
   pbar <- ggplot() + 
     ggpattern::geom_bar_pattern(data = pwsin, 
                      aes(x=year,y=value, fill=metric, 
                          pattern=factor(estimated, levels=c(TRUE,FALSE),
-                                        labels=c('Estimated','Non-Estimated'))), 
-                     pattern = ifelse(pwsin$estimated, 'stripe','none'),
+                                        labels=c('Estimated','Non-estimated'))),
                      pattern_color='white',
                      pattern_density=0.05, 
                      pattern_fill = 'white', 
                      pattern_alpha = 0.5, 
                      pattern_spacing=0.025,
                      stat='identity', position='stack', pattern_size=0.05) +
-    labs(title = 'Phosphorus (million kg)',
+    labs(title = 'Phosphorus (million kg/year)',
          y = "Budget",
          x = " ") +
     scale_fill_manual(values=colorsp) + 
