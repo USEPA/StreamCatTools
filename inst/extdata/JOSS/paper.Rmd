@@ -351,7 +351,7 @@ p_map + p_pie + plot_layout(ncol = 2, widths = c(1, 1))
 
 Functions for plotting NNI metrics and time-series exploration for nitrogen and phosphorus budgets are also included [@MarkleyNNI] shown in figure \ref{fig:NNI}.
 
-```{r NNI, fig.cap="Annual time series of nitrogen and phosphorus budget data for the Mississippi-Atchafalaya River Basin.", warning=FALSE, message=FALSE,  out.width="95%", fig.align="center"}
+```{r NNI, fig.cap="Annual time series of nitrogen and phosphorus budget data for the Mississippi-Atchafalaya River Basin. Hatched bar segments indicate estimated inputs; solid segments indicate non-estimated inputs.", warning=FALSE, message=FALSE,  out.width="95%", fig.align="center"}
 library(StreamCatTools)
 library(ggplot2)
 library(ggpattern)
