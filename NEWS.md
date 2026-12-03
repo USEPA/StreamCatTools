@@ -1,5 +1,6 @@
 # StreamCatTools (development version)
 
+- `lc_get_nni()` and `sc_get_nni()` no longer report a metric-name mismatch when the response contains the NNI metrics missing from the API catalog.
 - `sc_get_data()` now identifies malformed selectors and empty metric results, and warns when only some requested COMIDs are returned.
 - `sc_get_comid()` fixes issues with underlying service and empty responses
 
