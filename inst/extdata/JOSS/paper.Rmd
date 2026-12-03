@@ -63,7 +63,7 @@ R packages for watershed science usually cover one of three tasks: network navig
 
 # Package Overview
 
-`StreamCatTools` is a lightweight R interface to the StreamCat API. The package allows for metadata discovery, metric lookup, and data retrieval using `httr2` [@wickham2025httr2]. The core functions retrieve variables at multiple AOIs: catchment (cat), watershed (ws), riparian catchment (catrp100), riparian watershed (wsrp100), and an other category for non-standard metrics Figure. They also support National Land Cover Database (NLCD) [@NLCD] and National Nutrient Inventory (NNI) [@nutinventory] time-series products. The basic functionality and workflow is captured in \ref{fig:flowchart}.
+`StreamCatTools` is a lightweight R interface to the StreamCat API. The package allows for metadata discovery, metric lookup, and data retrieval using `httr2` [@wickham2025httr2]. The core functions retrieve variables at multiple AOIs: catchment (cat), watershed (ws), riparian catchment (catrp100), riparian watershed (wsrp100), and an other category for non-standard metrics. They also support National Land Cover Database (NLCD) [@NLCD] and National Nutrient Inventory (NNI) [@nutinventory] time-series products. The basic functionality and workflow is captured in figure \ref{fig:flowchart}.
 
 ```{r flowchart, fig.cap="Diagram of the StreamCat and StreamCatTools framework. The backend Oracle database and REST web service are exposed through api.epa.gov to functions in StreamCatTools that simplify access and analysis of the data in R via the application programming interface (API). The example here shows the general categories of Oracle database tables in the StreamCat Oracle database.", echo=FALSE, fig.align="center", out.width="95%"}
 knitr::include_graphics("Flowchart.png")
@@ -134,7 +134,7 @@ Users can also filter available metrics by year, category, dataset, and AOI usin
 ```{r warning=FALSE, message=FALSE}
 metrics <- sc_get_metric_names(category = c('Deposition','Climate'),
                                aoi=c('Cat','Ws'))
-my_data <- head(metrics[,c('Category','Metric','AOI')],10)
+my_data <- head(metrics[,c('Category','Metric','AOI','Short_Name')],10)
 ```
 
 ```{r metrics-table, warning=FALSE, message=FALSE, echo=FALSE, results='asis'}
@@ -176,9 +176,6 @@ df <- sc_get_params(param='county') |>
 ```
 
 ```{r warning=FALSE, message=FALSE}
-# State-wide watershed queries are large; run the live call once, then
-# cache to disk so subsequent knits read the cache instead of
-# re-hitting (or stalling on) the API. Commit the .rds alongside paper.Rmd.
 ct_cache <- "clay_agkffact_CT_ws.rds"
 if (file.exists(ct_cache)) {
   df <- readRDS(ct_cache)
@@ -352,7 +349,7 @@ p_pie <- ggplot(landcover_df, aes(x = "", y = value, fill = category)) +
 p_map + p_pie + plot_layout(ncol = 2, widths = c(1, 1))
 ```
 
-Functions for plotting NNI metrics and time-series exploration for nitrogen and phosphorus budgets are also included [@MarkleyNNI], enabling \ref{fig:NNI}.
+Functions for plotting NNI metrics and time-series exploration for nitrogen and phosphorus budgets are also included [@MarkleyNNI] shown in figure \ref{fig:NNI}.
 
 ```{r NNI, fig.cap="Annual time series of nitrogen and phosphorus budget data for the Mississippi-Atchafalaya River Basin.", warning=FALSE, message=FALSE,  out.width="95%", fig.align="center"}
 library(StreamCatTools)
