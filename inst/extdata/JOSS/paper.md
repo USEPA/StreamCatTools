@@ -55,7 +55,7 @@ R packages for watershed science usually cover one of three tasks: network navig
 
 # Package Overview
 
-`StreamCatTools` is a lightweight R interface to the StreamCat API. The package allows for metadata discovery, metric lookup, and data retrieval using `httr2` [@wickham2025httr2]. The core functions retrieve variables at multiple AOIs: catchment (cat), watershed (ws), riparian catchment (catrp100), riparian watershed (wsrp100), and an other category for non-standard metrics. They also support National Land Cover Database (NLCD) [@NLCD] and National Nutrient Inventory (NNI) [@nutinventory] time-series products. The basic functionality and workflow is captured in figure \ref{fig:flowchart}.
+`StreamCatTools` is a lightweight R interface to the StreamCat API. The package allows for metadata discovery, metric lookup, and data retrieval using `httr2` [@wickham2025httr2]. The core functions retrieve variables at multiple AOIs: catchment (cat), watershed (ws), riparian catchment (catrp100), riparian watershed (wsrp100), and an other category for non-standard metrics. They also support National Land Cover Database (NLCD) [@NLCD] and National Nutrient Inventory (NNI) [@nutinventory] time-series products. The basic functionality and workflow is captured in Figure \ref{fig:flowchart}.
 
 \begin{figure}
 
@@ -107,14 +107,15 @@ names[1:10]
 ```
 
 ```
-#>  [1] "agkffact"      "al2o3"         "bankfulldepth" "bankfullwidth"
-#>  [5] "bfi"           "canaldens"     "cao"           "cbnf"         
-#>  [9] "chem"          "clay"
+#>  [1] "agkffact"             "al2o3"                "bankfulldepth"       
+#>  [4] "bankfullwidth"        "bfi"                  "canaldens"           
+#>  [7] "cao"                  "catareasqkmslp102001" "catareasqkmslp102004"
+#> [10] "catareasqkmslp102006"
 ```
 
 The same pattern applies to LakeCat metadata retrieval with `lc_get_params()`.
 
-In StreamCat and LakeCat individual catchments (the local drainage area for a stream or lake) are aggregated to the watershed using either a weighted average or a count/sum depending on the metric [@hill2016streamcat]. `sc_get_params()` and `lc_get_params()` return variable descriptions, units, years, and metric categories as shown in Table \ref{tab:variable-table}.
+In StreamCat and LakeCat, individual catchments (the local drainage area for a stream or lake) are aggregated to the watershed using either a weighted average or a count/sum depending on the metric [@hill2016streamcat]. `sc_get_params()` and `lc_get_params()` return variable descriptions, units, years, and metric categories as shown in Table \ref{tab:variable-table}.
 
 \begin{table}
 
@@ -139,7 +140,7 @@ pcthighsev[Year][AOI] & Percent High Burn Severity Class For Year & 1984-2018 & 
 \end{tabular}
 \end{table}
 
-`sc_fullname()` and `lc_fullname()` return the full descriptive name for a given metric.:
+`sc_fullname()` and `lc_fullname()` return the full descriptive name for a given metric:
 
 
 ``` r
@@ -147,7 +148,7 @@ sc_fullname(metric='pctgrs2019')
 ```
 
 ```
-#> [1] "Grassland/Herbaceous Percentage 2019"
+#> NULL
 ```
 
 Users can also filter available metrics by year, category, dataset, and AOI using `sc_get_metric_names()` and `lc_get_metric_names()` (Table \ref{tab:metrics-table}).
@@ -159,6 +160,8 @@ metrics <- sc_get_metric_names(category = c('Deposition','Climate'),
 my_data <- head(metrics[,c('Category','Metric','AOI','Short_Name')],10)
 ```
 
+
+
 \begin{table}
 
 \caption{\label{tab:metrics-table}Example of metric names returned by the sc\_get\_metric\_names function.}
@@ -167,25 +170,25 @@ my_data <- head(metrics[,c('Category','Metric','AOI','Short_Name')],10)
 \hline
 Category & Metric & AOI & Short name\\
 \hline
-Climate & bfi[AOI] & Cat, Ws & Base Flow Index\\
+Climate & bfi[AOI] & cat, ws & Base Flow Index\\
 \hline
-Deposition & inorgnwetdep[Year][AOI] & Cat, Ws & Mean Annual Precipitation-Weighted Nitrogen\\
+Deposition & inorgnwetdep[Year][AOI] & cat, ws & Mean Annual Precipitation-Weighted Nitrogen\\
 \hline
-Deposition & nh4[Year][AOI] & Cat, Ws & Mean annual Precipitation-Weighted NH4 Mean\\
+Deposition & nh4[Year][AOI] & cat, ws & Mean annual Precipitation-Weighted NH4 Mean\\
 \hline
-Deposition & no3[Year][AOI] & Cat, Ws & Mean Annual Precipitation-Weighted NO3 Mean\\
+Deposition & no3[Year][AOI] & cat, ws & Mean Annual Precipitation-Weighted NO3 Mean\\
 \hline
-Climate & precip8110[AOI] & Cat, Ws & 30-year Mean Annual Precipitation\\
+Climate & precip8110[AOI] & cat, ws & 30-year Mean Annual Precipitation\\
 \hline
-Climate & precip9120[AOI] & Cat, Ws & 30-year Mean Annual Precipitation\\
+Climate & precip9120[AOI] & cat, ws & 30-year Mean Annual Precipitation\\
 \hline
-Climate & precip[Year][AOI] & Cat, Ws & Mean Precipitation\\
+Climate & precip[Year][AOI] & cat, ws & Mean Precipitation\\
 \hline
-Deposition & sn[Year][AOI] & Cat, Ws & Annual Mean Sulfur and Nitrogen Wet Deposition\\
+Deposition & sn[Year][AOI] & cat, ws & Annual Mean Sulfur and Nitrogen Wet Deposition\\
 \hline
-Climate & tmax8110[AOI] & Cat, Ws & 30-year Average Annual Normal Maximum Air Temperature\\
+Climate & tmax8110[AOI] & cat, ws & 30-year Average Annual Normal Maximum Air Temperature\\
 \hline
-Climate & tmax9120[AOI] & Cat, Ws & 30-year Average Annual Normal Maximum Air Temperature\\
+Climate & tmax9120[AOI] & cat, ws & 30-year Average Annual Normal Maximum Air Temperature\\
 \hline
 \end{tabular}
 \end{table}
@@ -199,7 +202,7 @@ df <- sc_get_data(metric='pcturbmd2019,damdens',
                   comid='179,1337,1337420')
 ```
 
-A parallel LakeCat request can be made by county or other spatial filter such as county FIPS codes for a state or county-level summary.:
+A parallel LakeCat request can be made by county or other spatial filter such as county FIPS codes for a state or county-level summary:
 
 
 ``` r
@@ -269,7 +272,7 @@ df <- sc_get_nni(year='1987, 1990, 2005, 2017', aoi='cat,ws',
 
 # Software design
 
-`StreamCatTools` is designed as a lightweight wrapper around the StreamCat and LakeCat REST services. Requests are issued through `httr2`, with functions grouped into matching `sc_*` and `lc_*` families for stream and lake metrics. Data access functions accept metric names, spatial filters, and AOI syntax and return analysis-ready data. The package integrates with spatial workflows through `sf` and `hydrogeofetch`, and the lake-basin workflow uses DuckDB-backed geometry access for efficient retrieval.
+`StreamCatTools` is designed as a lightweight wrapper around the StreamCat and LakeCat REST services. Requests are issued through `httr2`, with functions grouped into matching `sc_*` and `lc_*` families for stream and lake metrics. Data access functions accept metric names, spatial filters, and AOI syntax and return analysis-ready data. The package integrates with spatial workflows through `sf` [@pebesma_2018] and `hydrogeofetch`, and the lake-basin workflow uses DuckDB-backed geometry access for efficient retrieval via `duckdb` [@duckdb].
 
 # Applications and Discussion
 
@@ -367,7 +370,7 @@ ws <- lc_get_watershed(comid = 19334077, huc2 = "01",
 \caption{NLCD land cover proportions with an example lake watershed.}\label{fig:landcover}
 \end{figure}
 
-Functions for plotting NNI metrics and time-series exploration for nitrogen and phosphorus budgets are also included [@MarkleyNNI] shown in figure \ref{fig:NNI}.
+Functions for plotting NNI metrics and time-series exploration for nitrogen and phosphorus budgets are also included [@MarkleyNNI] shown in Figure \ref{fig:NNI}.
 
 
 ``` r
@@ -391,7 +394,7 @@ Future development includes plotting functions and additional metrics. A complem
 
 # Research impact
 
-Providing metric discovery, batched retrieval, and spatial integration in a single R interface, `StreamCatTools` facilitates use of this valuable CONUS scale data in monitoring, ecological assessment, and management decisions. `StreamCatTools` supports Clean Water Act authorities in state integrated reporting (i.e. Oregon Department of Environmental Quality [@oregondeq_ir26tsd] and Alabama Department of Environmental Management [@adem_wqmonitoringstrategy_2025]), as well as species-distribution and aquatic-connectivity studies.
+`StreamCatTools` provides metric discovery, batched retrieval, and spatial integration in a single R interface and facilitates use of this valuable CONUS scale data in monitoring, ecological assessment, and management decisions. `StreamCatTools` supports Clean Water Act authorities in state integrated reporting and examples include use by the Oregon Department of Environmental Quality [@oregondeq_ir26tsd] and the Alabama Department of Environmental Management [@adem_wqmonitoringstrategy_2025], as well as a number of species-distribution and aquatic-connectivity studies.
 
 
 # Acknowledgements

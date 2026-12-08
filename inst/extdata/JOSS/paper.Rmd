@@ -63,7 +63,7 @@ R packages for watershed science usually cover one of three tasks: network navig
 
 # Package Overview
 
-`StreamCatTools` is a lightweight R interface to the StreamCat API. The package allows for metadata discovery, metric lookup, and data retrieval using `httr2` [@wickham2025httr2]. The core functions retrieve variables at multiple AOIs: catchment (cat), watershed (ws), riparian catchment (catrp100), riparian watershed (wsrp100), and an other category for non-standard metrics. They also support National Land Cover Database (NLCD) [@NLCD] and National Nutrient Inventory (NNI) [@nutinventory] time-series products. The basic functionality and workflow is captured in figure \ref{fig:flowchart}.
+`StreamCatTools` is a lightweight R interface to the StreamCat API. The package allows for metadata discovery, metric lookup, and data retrieval using `httr2` [@wickham2025httr2]. The core functions retrieve variables at multiple AOIs: catchment (cat), watershed (ws), riparian catchment (catrp100), riparian watershed (wsrp100), and an other category for non-standard metrics. They also support National Land Cover Database (NLCD) [@NLCD] and National Nutrient Inventory (NNI) [@nutinventory] time-series products. The basic functionality and workflow is captured in Figure \ref{fig:flowchart}.
 
 ```{r flowchart, fig.cap="Diagram of the StreamCat and StreamCatTools framework. The backend Oracle database and REST web service are exposed through api.epa.gov to functions in StreamCatTools that simplify access and analysis of the data in R via the application programming interface (API). The example here shows the general categories of Oracle database tables in the StreamCat Oracle database.", echo=FALSE, fig.align="center", out.width="95%"}
 knitr::include_graphics("Flowchart.png")
@@ -102,7 +102,7 @@ names[1:10]
 
 The same pattern applies to LakeCat metadata retrieval with `lc_get_params()`.
 
-In StreamCat and LakeCat individual catchments (the local drainage area for a stream or lake) are aggregated to the watershed using either a weighted average or a count/sum depending on the metric [@hill2016streamcat]. `sc_get_params()` and `lc_get_params()` return variable descriptions, units, years, and metric categories as shown in Table \ref{tab:variable-table}.
+In StreamCat and LakeCat, individual catchments (the local drainage area for a stream or lake) are aggregated to the watershed using either a weighted average or a count/sum depending on the metric [@hill2016streamcat]. `sc_get_params()` and `lc_get_params()` return variable descriptions, units, years, and metric categories as shown in Table \ref{tab:variable-table}.
 
 ```{r variable-table, warning=FALSE, message=FALSE, echo=FALSE, results='asis'}
 var_info <- sc_get_params(param = "variable_info")
@@ -123,7 +123,7 @@ knitr::kable(
 )
 ```
 
-`sc_fullname()` and `lc_fullname()` return the full descriptive name for a given metric.:
+`sc_fullname()` and `lc_fullname()` return the full descriptive name for a given metric:
 
 ```{r warning=FALSE, message=FALSE}
 sc_fullname(metric='pctgrs2019')
@@ -135,6 +135,10 @@ Users can also filter available metrics by year, category, dataset, and AOI usin
 metrics <- sc_get_metric_names(category = c('Deposition','Climate'),
                                aoi=c('Cat','Ws'))
 my_data <- head(metrics[,c('Category','Metric','AOI','Short_Name')],10)
+```
+
+```{r warning=FALSE, message=FALSE, echo=FALSE}
+my_data$AOI <- tolower(my_data$AOI)
 ```
 
 ```{r metrics-table, warning=FALSE, message=FALSE, echo=FALSE, results='asis'}
@@ -155,7 +159,7 @@ df <- sc_get_data(metric='pcturbmd2019,damdens',
                   comid='179,1337,1337420')
 ```
 
-A parallel LakeCat request can be made by county or other spatial filter such as county FIPS codes for a state or county-level summary.:
+A parallel LakeCat request can be made by county or other spatial filter such as county FIPS codes for a state or county-level summary:
 
 ```{r warning=FALSE, message=FALSE}
 df <- lc_get_data(metric='pctwdwet2006', aoi='ws', county='41003')
@@ -199,7 +203,7 @@ df <- sc_get_nni(year='1987, 1990, 2005, 2017', aoi='cat,ws',
 
 # Software design
 
-`StreamCatTools` is designed as a lightweight wrapper around the StreamCat and LakeCat REST services. Requests are issued through `httr2`, with functions grouped into matching `sc_*` and `lc_*` families for stream and lake metrics. Data access functions accept metric names, spatial filters, and AOI syntax and return analysis-ready data. The package integrates with spatial workflows through `sf` and `hydrogeofetch`, and the lake-basin workflow uses DuckDB-backed geometry access for efficient retrieval.
+`StreamCatTools` is designed as a lightweight wrapper around the StreamCat and LakeCat REST services. Requests are issued through `httr2`, with functions grouped into matching `sc_*` and `lc_*` families for stream and lake metrics. Data access functions accept metric names, spatial filters, and AOI syntax and return analysis-ready data. The package integrates with spatial workflows through `sf` [@pebesma_2018] and `hydrogeofetch`, and the lake-basin workflow uses DuckDB-backed geometry access for efficient retrieval via `duckdb` [@duckdb].
 
 # Applications and Discussion
 
@@ -265,7 +269,7 @@ calapooia <- ggplot() +
     geom_sf(data = flowline_nldi,
             aes(colour = PCTIMP2019)) +
     scale_y_continuous() +
-    scale_color_distiller(palette = "Spectral") +
+    scale_color_viridis_c(option = "mako", direction = -1) +
     labs(color = "Pct Imperviousness") +
     theme_minimal(12) +
     ggtitle('Percent Imperviousness for \nthe Calapooia River Basin 2019')
@@ -349,7 +353,7 @@ p_pie <- ggplot(landcover_df, aes(x = "", y = value, fill = category)) +
 p_map + p_pie + plot_layout(ncol = 2, widths = c(1, 1))
 ```
 
-Functions for plotting NNI metrics and time-series exploration for nitrogen and phosphorus budgets are also included [@MarkleyNNI] shown in figure \ref{fig:NNI}.
+Functions for plotting NNI metrics and time-series exploration for nitrogen and phosphorus budgets are also included [@MarkleyNNI] shown in Figure \ref{fig:NNI}.
 
 ```{r NNI, fig.cap="Annual time series of nitrogen and phosphorus budget data for the Mississippi-Atchafalaya River Basin. Hatched bar segments indicate estimated inputs; solid segments indicate non-estimated inputs.", warning=FALSE, message=FALSE,  out.width="95%", fig.align="center"}
 library(StreamCatTools)
@@ -363,7 +367,7 @@ Future development includes plotting functions and additional metrics. A complem
 
 # Research impact
 
-Providing metric discovery, batched retrieval, and spatial integration in a single R interface, `StreamCatTools` facilitates use of this valuable CONUS scale data in monitoring, ecological assessment, and management decisions. `StreamCatTools` supports Clean Water Act authorities in state integrated reporting (i.e. Oregon Department of Environmental Quality [@oregondeq_ir26tsd] and Alabama Department of Environmental Management [@adem_wqmonitoringstrategy_2025]), as well as species-distribution and aquatic-connectivity studies.
+`StreamCatTools` provides metric discovery, batched retrieval, and spatial integration in a single R interface and facilitates use of this valuable CONUS scale data in monitoring, ecological assessment, and management decisions. `StreamCatTools` supports Clean Water Act authorities in state integrated reporting and examples include use by the Oregon Department of Environmental Quality [@oregondeq_ir26tsd] and the Alabama Department of Environmental Management [@adem_wqmonitoringstrategy_2025], as well as a number of species-distribution and aquatic-connectivity studies.
 
 
 # Acknowledgements
