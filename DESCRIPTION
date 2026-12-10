@@ -37,8 +37,11 @@ Authors@R: c(person(given = "Marc",
                     email = "bousquin.justin@epa.gov"),
              person(given = "Zachary",
                     family = "Smith",
+                    role = "ctb")),
+             person(given = "Paul",
+                    family = "Dziemiela",
                     role = "ctb"))
-Author: Marc Weber [aut, cre], Ryan Hill [aut], Selia Markley [aut], Travis Hudson [aut], Allen Brookes [aut], David Rebhuhn [ctb], Michael Dumelle [ctb], Justin Bousquin [ctb], Zachary Smith [ctb]
+Author: Marc Weber [aut, cre], Ryan Hill [aut], Selia Markley [aut], Travis Hudson [aut], Allen Brookes [aut], David Rebhuhn [ctb], Michael Dumelle [ctb], Justin Bousquin [ctb], Zachary Smith [ctb], Paul Dziemiela [ctb]
 Maintainer: Marc Weber <weber.marc@epa.gov>
 Description: Tools for using the 'StreamCat' and 'LakeCat' API and 
              interacting with the 'StreamCat' and 'LakeCat' database. 
