@@ -40,7 +40,7 @@ Values: true|false}
 
 \item{state}{Return metric information for COMIDs within a specific state. Use a state's abbreviation to
 query for a given state. One of \code{comid}, \code{county}, \code{state}, or \code{region} is required unless \code{conus='true'}. 
-If specified \emph{and valid}, \code{comid} and \code{county} are ignored. \emph{Case-sensitive}.
+If specified \emph{and valid}, \code{comid} and \code{county} are ignored. State abbreviations are case-insensitive.
 Syntax: state=<state1>,<state2>}
 
 \item{county}{Return metric information for COMIDs within a specific county.

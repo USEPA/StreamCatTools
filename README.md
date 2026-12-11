@@ -37,6 +37,20 @@ To view the vignette in RStudio, run
 vignette("StartHere", "StreamCatTools")
 ```
 
+### Usage example
+
+What percentage of the watershed upstream of a stream reach was cropland in 2019? This query uses the reach's NHDPlus identifier (`comid`) and requests the full watershed (`aoi = "ws"`):
+
+```r
+StreamCatTools::sc_get_data(comid = "179", metric = "pctcrop2019", aoi = "ws")
+```
+
+The result is a data frame with the reach identifier (`comid`) and the percentage of watershed area classified as cultivated crops (`pctcrop2019ws`). The query requires an internet connection.
+
+### Getting help
+
+For tutorials and worked examples, start with the [StreamCatTools articles](https://usepa.github.io/StreamCatTools/articles/index.html). To report a bug, use the [GitHub issue tracker](https://github.com/USEPA/StreamCatTools/issues) and include the R call, the error message, and your package version.
+
 ### Contributing
 Contributions to development of the package are welcome and encouraged. Please consider the following guidelines for contributing to `StreamCatTools`:
 

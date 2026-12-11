@@ -2,23 +2,9 @@
 % Please edit documentation in R/sc_get_data.R
 \name{sc_get_nlcd}
 \alias{sc_get_nlcd}
-\alias{sc_nlcd}
 \title{Get NLCD Data}
 \usage{
 sc_get_nlcd(
-  year = "2019",
-  comid = NULL,
-  aoi = NULL,
-  showAreaSqKm = NULL,
-  showPctFull = NULL,
-  state = NULL,
-  county = NULL,
-  region = NULL,
-  conus = NULL,
-  countOnly = NULL
-)
-
-sc_nlcd(
   year = "2019",
   comid = NULL,
   aoi = NULL,
@@ -75,14 +61,12 @@ Values: true|false}
 A tibble of desired StreamCat metrics
 }
 \description{
-`r lifecycle::badge("deprecated")`
-`sc_nlcd()` was renamed to `sc_get_nlcd()` to create a more consistent API.
 Function to retrieve all NLCD metrics for a given year using the StreamCat API.
 }
 \examples{
 \dontrun{
 
-df <- sc_get_nlcd(year='2001', aoi='cat',comid='179') # Will show a deprecation warning
+df <- sc_get_nlcd(year='2001', aoi='cat',comid='179')
 
 df <- sc_get_nlcd(year='2001', aoi='cat',comid='179,1337,1337420')
 
@@ -101,4 +85,3 @@ comid='179,1337,1337420')
 \author{
 Marc Weber
 }
-\keyword{internal}

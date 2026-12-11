@@ -223,8 +223,7 @@ sc_plotnni <- function(comid, include.nue = FALSE, include.inset = TRUE){
     ggpattern::geom_bar_pattern(data = nwsin, 
                      aes(x=year,y=value, fill=metric, 
                          pattern=factor(estimated, levels=c(TRUE,FALSE),
-                                        labels=c('Estimated','Non-Estimated'))),
-                     pattern = ifelse(nwsin$estimated, 'stripe','none'),
+                                        labels=c('Estimated','Non-estimated'))),
                      pattern_color='white',
                      pattern_density=0.05, 
                      pattern_fill = 'white', 
@@ -235,7 +234,7 @@ sc_plotnni <- function(comid, include.nue = FALSE, include.inset = TRUE){
     labs(title = 'Nitrogen (million kg/year)',
          y = "Budget",
          x = " ") +
-    scale_fill_manual(values=colorsn,
+    scale_fill_manual(name=NULL, values=colorsn,
                       labels = c('ff' = 'Farm Fertilizer',
                                  'uf' = 'Urban Fertilizer',
                                  'cf' = 'Crop N-Fixation',
@@ -263,16 +262,14 @@ sc_plotnni <- function(comid, include.nue = FALSE, include.inset = TRUE){
     theme_bw() + 
     theme(plot.title = element_text(size=9, face="bold"), 
           axis.title.y = element_text(size=9), 
-          legend.background = element_rect(fill="white", colour = "black"), 
-          legend.title = element_blank())
+          legend.background = element_rect(fill="white", colour = "black"))
   
   #create p bar plot
   pbar <- ggplot() + 
     ggpattern::geom_bar_pattern(data = pwsin, 
                      aes(x=year,y=value, fill=metric, 
                          pattern=factor(estimated, levels=c(TRUE,FALSE),
-                                        labels=c('Estimated','Non-Estimated'))), 
-                     pattern = ifelse(pwsin$estimated, 'stripe','none'),
+                                        labels=c('Estimated','Non-estimated'))),
                      pattern_color='white',
                      pattern_density=0.05, 
                      pattern_fill = 'white', 
@@ -349,7 +346,9 @@ sc_plotnni <- function(comid, include.nue = FALSE, include.inset = TRUE){
   else {
       timenni <- inputs
     }
-
+  timenni <- timenni & ggplot2::theme(
+    axis.text.x = ggplot2::element_text(angle = 45, hjust = 1, vjust = 1)
+  )
   if (include.inset == TRUE){
       timenni <- cowplot::plot_grid(
         timenni, inset,

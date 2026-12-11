@@ -22,7 +22,7 @@
 #' 
 #' @param state Return metric information for COMIDs within a specific state. Use a state's abbreviation to
 #' query for a given state. One of \code{comid}, \code{county}, \code{state}, or \code{region} is required unless \code{conus='true'}. 
-#' If specified \emph{and valid}, \code{comid} and \code{county} are ignored. \emph{Case-sensitive}.
+#' If specified \emph{and valid}, \code{comid} and \code{county} are ignored. State abbreviations are case-insensitive.
 #' Syntax: state=<state1>,<state2>
 #'
 #' @param county Return metric information for COMIDs within a specific county.
@@ -111,9 +111,7 @@ lc_get_data <- function(comid = NULL,
   }
   metric <- paste(metric, collapse = ",")
   aoi <- paste(aoi, collapse = ",")
-  if (!is.null(state)){
-    state <- paste(state, collapse = ",")
-  }
+  state <- .normalize_state(state)
   if (!is.null(county)){
     county <- paste(county, collapse = ",")
   }
@@ -149,7 +147,7 @@ lc_get_data <- function(comid = NULL,
   items = gsub("\n","",items)
   params <- sc_get_params(param='metric_names')
   if (metric != 'all' & !all(items %in% params)){
-    message("One or more of the provided metric names do not match the expected metric names in StreamCat.  Use lc_get_params(param='metric_names') to list valid metric names for StreamCat")
+    .metric_name_message("One or more of the provided metric names do not match the expected metric names in StreamCat.  Use lc_get_params(param='metric_names') to list valid metric names for StreamCat", setdiff(items, params))
   }
   header_data <- list(comid=comid,aoi=aoi,name=metric,
                       showareasqkm=showAreaSqKm,showpctfull=showPctFull,
@@ -470,17 +468,18 @@ lc_get_nni <- function(year, aoi = NULL, comid = NULL,
                      collapse = ",",
                      recycle0 = TRUE)
   # Combine all NNI metrics
-  nni_mets_all <- paste0(nni_mets, ",", ndep_mets, ",", pdep_mets, ",", ww_mets)
+  bundles <- c(nni_mets, ndep_mets, pdep_mets, ww_mets)
+  nni_mets_all <- paste(bundles[nzchar(bundles)], collapse = ",")
   
   # Query the API.
-  final_df <- lc_get_data(
+  final_df <- .with_nni_catalog_check(lc_get_data(
     metric = nni_mets_all,
     aoi = aoi,
     comid = comid,
     showAreaSqKm = showAreaSqKm,
     showPctFull = showPctFull,
     countOnly = countOnly
-  )
+  ))
   # End of function. Return a data frame.
   return(final_df)
 }
