@@ -108,12 +108,18 @@ sc_get_data <- function(comid = NULL,
     stop('Must provide at a minimum valid comid, metric and aoi to the function')
   }
   # Collapse vectors into a single string separated by a comma.
+<<<<<<< HEAD
+  if (!is.null(comid)){
+    # This handles numeric vectors, character vectors, lists, or "100,200,300" strings
+    comid_vec <- .parse_comids(comid)
+=======
   state <- .normalize_state(state)
   selector <- if (identical(tolower(as.character(conus)), "true")) "conus" else if (!is.null(region)) "region" else if (!is.null(state)) "state" else if (!is.null(county)) "county" else "comid"
   selected <- switch(selector, region = region, state = state, county = county,
                      conus = conus, comid = comid)
   if (selector == "comid") {
     comid_vec <- .sc_request_ids(comid)
+>>>>>>> develop
 
     if (isTRUE(validate)) {
       is_valid_comid(comid_vec)
