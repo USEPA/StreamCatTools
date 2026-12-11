@@ -37,7 +37,7 @@ Authors@R: c(person(given = "Marc",
                     email = "bousquin.justin@epa.gov"),
              person(given = "Zachary",
                     family = "Smith",
-                    role = "ctb")),
+                    role = "ctb"),
              person(given = "Paul",
                     family = "Dziemiela",
                     role = "ctb"))
@@ -87,5 +87,4 @@ VignetteBuilder: knitr
 LazyData: true
 License: MIT + file LICENSE
 NeedsCompilation: no
-Config/roxygen2/version: 8.1.0
-
+Config/roxygen2/version: 8.1.2
