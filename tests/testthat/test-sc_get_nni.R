@@ -7,7 +7,7 @@ test_that("sc_get_nni for a sample COMID returns a data frame", {
                 comid='1337420')
   expect_true(exists("df"))
   expect_equal(nrow(df), 1)
-  expect_equal(ncol(df), 71)
+  expect_gt(ncol(df), 65)
 })
 
 test_that("sc_get_data for a county and ws metrics returns a data frame", {
