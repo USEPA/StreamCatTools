@@ -66,23 +66,23 @@ Contributions to development of the package are welcome and encouraged. Please c
 
 ### Recommended Citation:
 ```r
-citation(package = "StreamCatTools"")
+citation(package = "StreamCatTools")
 ```
 
 ```
 To cite package ‘StreamCatTools’ in publications use:
 
   Weber M, Hill R, Markley S, Hudson T, Brookes A (2026). _StreamCatTools:
-  StreamCatTools: Tools for Working with StreamCat and LakeCat Data_. R package
-  version 0.11.0, <https://usepa.github.io/StreamCatTools/>.
+  Tools for Working with 'StreamCat' and 'LakeCat' Data_. R package version
+  0.12.1, <https://usepa.github.io/StreamCatTools/>.
 
 A BibTeX entry for LaTeX users is
 
   @Manual{,
-    title = {StreamCatTools: StreamCatTools: Tools for Working with StreamCat and LakeCat Data},
+    title = {StreamCatTools: Tools for Working with 'StreamCat' and 'LakeCat' Data},
     author = {Marc Weber and Ryan Hill and Selia Markley and Travis Hudson and Allen Brookes},
     year = {2026},
-    note = {R package version 0.11.0},
+    note = {R package version 0.12.1},
     url = {https://usepa.github.io/StreamCatTools/},
   }
 ```

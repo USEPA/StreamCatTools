@@ -11,3 +11,4 @@
 ^CRAN-SUBMISSION$
 ^revdep$
 ^LICENSE\.md$
+^CITATION\.cff$
