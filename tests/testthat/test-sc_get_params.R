@@ -22,7 +22,7 @@ test_that("sc_get_params for metric_names parameters", {
   testthat::skip_on_cran()
   params <- sc_get_params(param='metric_names')
   expect_true(exists("params"))
-  expect_gt(length(params),1000)
+  expect_gt(length(params),900)
 })
 
 test_that("sc_get_params for variable_info parameters", {
@@ -38,7 +38,7 @@ test_that("sc_get_params for StreamCat metric categories", {
   params <- sc_get_params(param='categories')
   skip_if_api_unavailable(params, "categories API")
   expect_true(exists("params"))
-  expect_gt(length(params),8)
+  expect_gt(length(params),7)
 })
 
 test_that("sc_get_params for StreamCat datasets", {

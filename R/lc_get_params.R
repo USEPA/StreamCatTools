@@ -35,10 +35,8 @@ lc_get_params <- function(param = NULL) {
   result <- tryCatch({
     resp <- jsonlite::fromJSON("https://api.epa.gov/StreamCat/lakes/metrics")$items
     if (param=='aoi'){
-      params <- strsplit(stringr::str_sub(resp$aoi_param_info[[1]]$options,2,-2),",")[[1]]
-      params <- c(gsub(" ","", params),'other')
+      params <- resp$areas_of_interest[[1]]$id
       params <- params[order(params)]
-      params <- params[!params %in% c('catrp100','wsrp100','other')]
     } else if(param == 'metric_names') {
       params <- resp$name_options[[1]][[1]]
       params <- params[!duplicated(params)]
