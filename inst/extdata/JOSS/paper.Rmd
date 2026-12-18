@@ -30,6 +30,10 @@ affiliations:
     index: 4
 
 
+reviewers:
+  - github: xinlan-technology
+    name: Xin Lan
+    orcid: 0000-0002-0607-2270
 citation_author: Weber et al.
 date: 25 August 2026
 year: 2026
