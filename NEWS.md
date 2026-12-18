@@ -1,11 +1,45 @@
-# StreamCatTools (development version)
+# StreamCatTools 0.12.1
 
-- `sc_get_data()` and `lc_get_data()` now accept state abbreviations regardless of case, including in multi-state requests.
+## Bug fixes and behavior changes
 
-- `lc_get_nni()` and `sc_get_nni()` no longer report a metric-name mismatch when the response contains the NNI metrics missing from the API catalog.
-- `sc_get_data()` now identifies malformed selectors and empty metric results, and warns when only some requested COMIDs are returned.
-- `sc_get_comid()` fixes issues with underlying service and empty responses
-- `sc_get_nlcd()` rejects requests containing any unsupported year and lists all supported years, including 2016.
+-   `sc_get_data()` and `lc_get_data()` now accept state abbreviations
+    regardless of case, including in multi-state requests.
+-   `sc_get_data()` now stops with an informative message for malformed COMID,
+    state, county, or region selectors before any request is made, and
+    identifies the selector when the API returns no records. When only some
+    requested COMIDs are returned, it warns and lists the missing COMIDs.
+-   `sc_get_data()` gains a `validate` argument (default `FALSE`). COMIDs are
+    no longer checked against the upstream NLDI service on every call; set
+    `validate = TRUE` to restore that check.
+-   `sc_get_comid()` now queries the NHDPlus catchment layer
+    (`NHDPlus/NHDPlus/MapServer/6`), reports errors returned by the ArcGIS
+    service rather than failing silently, and matches `feature_id_field`
+    case-insensitively (the default is now `"featureid"`).
+-   `sc_get_nlcd()` now rejects a request containing any unsupported year and
+    lists all supported years, including 2016. `sc_nlcd()` remains as a
+    deprecated internal alias.
+-   `sc_get_nni()` and `lc_get_nni()` no longer report a metric-name mismatch
+    when the response contains the NNI metrics that are missing from the API
+    metric catalog, and no longer build malformed metric strings when a
+    metric bundle is empty.
+-   `lc_get_params(param = 'categories')` now throttles and retries its
+    request, consistent with the other `*_get_params()` functions.
+-   `sc_plotnni()` and `lc_plotnni()`: estimated years are now hatched
+    consistently with a "Non-estimated" label in the legend, and panel titles
+    use "million kg/year" units. `sc_plotnni()` also angles x-axis year labels
+    so they no longer overlap.
+
+## Documentation, tests and maintenance
+
+-   Added Paul Dziemiela as a contributor.
+-   Documentation now states that state abbreviations are case-insensitive.
+-   Tests that depend on the StreamCat/LakeCat web services now skip, rather
+    than fail, when the service is unavailable; the skip helper moved from
+    `R/` to `tests/testthat/`. New regression tests cover selector
+    validation, empty responses, state-case handling and NNI messaging.
+-   Updated the README citation and added `CITATION.cff`.
+-   Removed the unused `LazyData` field and the redundant `Author` and
+    `Maintainer` fields from `DESCRIPTION`.
 
 # StreamCatTools 0.12.0
 

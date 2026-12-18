@@ -42,7 +42,7 @@ sc_get_params <- function(param = NULL) {
       params <- params[!duplicated(params)]
       params <- params[order(params)]
     } else if(param == 'variable_info') {
-      params <- httr2::request('https://api.epa.gov/StreamCat/streams/variable_info') |>
+      params <- httr2::request('https://ordspub.epa.gov/ords/ow/streamcat/streamcat/variable_info') |>
         httr2::req_throttle(rate = 30 / 60) |> 
         httr2::req_retry(backoff = ~ 5, max_tries = 3) |>
         httr2::req_perform() |>
