@@ -1,3 +1,17 @@
+## Resubmission
+
+This is a resubmission of 0.12.1. Thank you for the automatic pretest feedback. I have addressed both items:
+
+* ERROR (tests): `lc_get_data()` validated COMIDs by downloading a reference
+  file before checking its arguments, so the test for rejecting
+  `showPctFull` with `metric = 'all'` failed when the download failed in the
+  pretest environment. Argument checks now run before any network access,
+  and the test is now also skipped on CRAN. In addition, the
+  downloaded file is now cached in `tempdir()` instead of a user-level
+  directory.
+* NOTE (invalid file URI): the link to `LICENSE.md` in README.md has been
+  removed (the file is excluded from the built package via .Rbuildignore).
+
 ## Release summary
 
 This is an update from 0.12.0 to 0.12.1, primarily addressing bug fixes,
