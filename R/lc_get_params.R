@@ -35,10 +35,8 @@ lc_get_params <- function(param = NULL) {
   result <- tryCatch({
     resp <- jsonlite::fromJSON("https://api.epa.gov/StreamCat/lakes/metrics")$items
     if (param=='aoi'){
-      params <- strsplit(stringr::str_sub(resp$aoi_param_info[[1]]$options,2,-2),",")[[1]]
-      params <- c(gsub(" ","", params),'other')
+      params <- resp$areas_of_interest[[1]]$id
       params <- params[order(params)]
-      params <- params[!params %in% c('catrp100','wsrp100','other')]
     } else if(param == 'metric_names') {
       params <- resp$name_options[[1]][[1]]
       params <- params[!duplicated(params)]
@@ -58,6 +56,8 @@ lc_get_params <- function(param = NULL) {
                       source_name=SOURCE_NAME, source_URL=SOURCE_URL)
     } else if(param == 'categories'){
       params <- httr2::request('https://api.epa.gov/StreamCat/lakes/variable_info') |>
+        httr2::req_throttle(rate = 30 / 60) |> 
+        httr2::req_retry(backoff = ~ 5, max_tries = 3) |>
         httr2::req_perform() |>
         httr2::resp_body_raw() |>
         readr::read_csv(show_col_types = FALSE) |>

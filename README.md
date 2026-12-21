@@ -72,17 +72,17 @@ citation(package = "StreamCatTools")
 ```
 To cite package ‘StreamCatTools’ in publications use:
 
-  Weber M, Hill R, Markley S, Hudson T, Brookes A (2026). StreamCatTools:
-  StreamCatTools: Tools for Working with StreamCat and LakeCat Data_. R package
-  version 0.12.0, <https://usepa.github.io/StreamCatTools/>.
+  Weber M, Hill R, Markley S, Hudson T, Brookes A (2026). _StreamCatTools:
+  Tools for Working with 'StreamCat' and 'LakeCat' Data_. R package version
+  0.12.1, <https://usepa.github.io/StreamCatTools/>.
 
 A BibTeX entry for LaTeX users is
 
   @Manual{,
-    title = {StreamCatTools: StreamCatTools: Tools for Working with StreamCat and LakeCat Data},
+    title = {StreamCatTools: Tools for Working with 'StreamCat' and 'LakeCat' Data},
     author = {Marc Weber and Ryan Hill and Selia Markley and Travis Hudson and Allen Brookes},
     year = {2026},
-    note = {R package version 0.12.0},
+    note = {R package version 0.12.1},
     url = {https://usepa.github.io/StreamCatTools/},
   }
 ```
@@ -91,4 +91,5 @@ The United States Environmental Protection Agency (EPA) GitHub project code is p
 
 ## License
 
-This package is released under the MIT License. See [LICENSE.md](LICENSE.md) for the full text.
+This package is released under the MIT License. See the LICENSE.md file in the package source for the full text.
+
