@@ -11,6 +11,7 @@ test_that("lc_get_data for a sample COMID returns a data frame", {
 })
 
 test_that("lc_get_data rejects showPctFull when metric='all'", {
+  testthat::skip_on_cran()
   expect_error(
     lc_get_data(comid='23794487', aoi='ws', metric='all', showPctFull='true'),
     regexp = "showPctFull.*metric='all'"

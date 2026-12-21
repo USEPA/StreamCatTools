@@ -2,6 +2,9 @@
 
 ## Bug fixes and behavior changes
 
+-   `lc_get_data()` now rejects `showPctFull` with `metric = 'all'` before
+    any network access, and the LakeCat COMID reference file is cached in the
+    session temporary directory rather than a user-level directory.
 -   `sc_get_data()` and `lc_get_data()` now accept state abbreviations
     regardless of case, including in multi-state requests.
 -   `sc_get_data()` now stops with an informative message for malformed COMID,

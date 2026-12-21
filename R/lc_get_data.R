@@ -97,6 +97,14 @@ lc_get_data <- function(comid = NULL,
   if ((is.null(comid) & is.null(state) & is.null(county) & is.null(region) & is.null(conus)) | is.null(metric) | is.null(aoi)){
     stop('Must provide at a minimum valid comid, metric and aoi to the function')
   }
+  # Validate argument combinations before any network access (COMID validation
+  # below downloads a reference file)
+  if (identical(tolower(paste(metric, collapse = ",")), "all") &&
+      !is.null(showPctFull) &&
+      !identical(tolower(as.character(showPctFull)), "false") &&
+      !isFALSE(showPctFull)) {
+    stop("showPctFull is not supported when metric='all'. Please request specific metrics or omit showPctFull.")
+  }
   # Collapse vectors into a single string separated by a comma.
   if (!is.null(comid)){
     # This handles numeric vectors, character vectors, lists, or "100,200,300" strings
@@ -544,7 +552,8 @@ lc_get_nni <- function(year, aoi = NULL, comid = NULL,
 ) {
   # Try to use a small local cache to avoid re-downloading each call
   if (use_cache) {
-    cache_dir  <- file.path(tools::R_user_dir("yourpkg", "cache"))
+    # Session-level cache; never write to the user's home during checks
+    cache_dir  <- file.path(tempdir(), "StreamCatTools")
     cache_file <- file.path(cache_dir, "lakecat_comids.rds")
     if (!dir.exists(cache_dir)) dir.create(cache_dir, recursive = TRUE, showWarnings = FALSE)
     

@@ -12,3 +12,4 @@
 ^revdep$
 ^LICENSE\.md$
 ^CITATION\.cff$
+^\.posit$
