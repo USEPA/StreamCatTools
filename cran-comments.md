@@ -1,5 +1,3 @@
-## Release summary
-
 This is a corrective update from 0.12.1 to 0.12.2.
 
 CRAN's oldrel macOS checks reported an undefined-function NOTE and test
