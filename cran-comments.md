@@ -6,6 +6,16 @@ The metric-name diagnostic helper now uses simpleMessage(), preserving
 its custom condition class and metadata without requiring a newer R
 version.
 
+This release also adds throttling, a request timeout, and retries to the
+StreamCat and LakeCat parameter-catalog requests. Requests retry connection
+failures and HTTP 429, 502, 503, and 504 responses up to three total attempts,
+using backoff and Retry-After when supplied. These changes address
+intermittent failures observed through the public EPA API endpoint.
+
+The StreamCat metric-name integration test now uses the existing
+service-availability skip helper when the API returns no data, while
+retaining its assertions for successful responses.
+
 ## Test environments
 
 * Local: Windows 11 x64, R 4.6.2 (`R CMD check --as-cran`)
