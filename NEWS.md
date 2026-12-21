@@ -1,3 +1,11 @@
+# StreamCatTools 0.12.2
+
+## Bug fixes
+
+-   Metric-name diagnostics now use a condition constructor compatible 
+    with older supported R versions, fixing the NOTE and test errors 
+    reported by CRAN's oldrel macOS checks.
+
 # StreamCatTools 0.12.1
 
 ## Bug fixes and behavior changes

@@ -13,3 +13,4 @@
 ^LICENSE\.md$
 ^CITATION\.cff$
 ^\.posit$
+^inst/extdata/JOSS$
