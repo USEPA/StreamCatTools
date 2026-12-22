@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 This is a corrective update from 0.12.1 to 0.12.2.
 
 CRAN's oldrel macOS checks reported an undefined-function NOTE and test
@@ -15,6 +16,40 @@ intermittent failures observed through the public EPA API endpoint.
 The StreamCat metric-name integration test now uses the existing
 service-availability skip helper when the API returns no data, while
 retaining its assertions for successful responses.
+=======
+## Resubmission
+
+This is a resubmission of 0.12.1. Thank you for the automatic pretest feedback. I have addressed both items:
+
+* ERROR (tests): `lc_get_data()` validated COMIDs by downloading a reference
+  file before checking its arguments, so the test for rejecting
+  `showPctFull` with `metric = 'all'` failed when the download failed in the
+  pretest environment. Argument checks now run before any network access,
+  and the test is now also skipped on CRAN. In addition, the
+  downloaded file is now cached in `tempdir()` instead of a user-level
+  directory.
+* NOTE (invalid file URI): the link to `LICENSE.md` in README.md has been
+  removed (the file is excluded from the built package via .Rbuildignore).
+
+## Release summary
+
+This is an update from 0.12.0 to 0.12.1, primarily addressing bug fixes,
+request validation, and reliability when interacting with the EPA
+StreamCat and LakeCat web services.
+
+Changes include:
+* Case-insensitive state abbreviations and clearer diagnostics for invalid
+  selectors, empty responses, and missing COMIDs.
+* Optional NLDI validation in sc_get_data(), disabled by default to avoid
+  an additional external-service dependency during routine retrieval.
+* An updated ArcGIS endpoint and improved error handling in sc_get_comid().
+* Corrections to NLCD year validation, NNI request construction and
+  catalog diagnostics, and nutrient-budget plot labels and hatching.
+* Additional regression tests, service-availability handling in tests,
+  and updated citation and package metadata.
+
+See NEWS.md for details.
+>>>>>>> origin/master
 
 ## Test environments
 
