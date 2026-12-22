@@ -13,6 +13,7 @@ authors:
     orcid: 0000-0001-9583-0426
     affiliation: 1
   - name: Selia Markley
+    orcid: 0009-0007-4251-1481
     affiliation: 2
   - name: Travis Hudson
     affiliation: 3
@@ -111,10 +112,9 @@ names[1:10]
 ```
 
 ```
-#>  [1] "agkffact"             "al2o3"                "bankfulldepth"       
-#>  [4] "bankfullwidth"        "bfi"                  "canaldens"           
-#>  [7] "cao"                  "catareasqkmslp102001" "catareasqkmslp102004"
-#> [10] "catareasqkmslp102006"
+#>  [1] "agkffact"      "al2o3"         "bankfulldepth" "bankfullwidth"
+#>  [5] "bfi"           "canaldens"     "cao"           "cbnf"         
+#>  [9] "chem"          "clay"
 ```
 
 The same pattern applies to LakeCat metadata retrieval with `lc_get_params()`.
@@ -152,7 +152,7 @@ sc_fullname(metric='pctgrs2019')
 ```
 
 ```
-#> NULL
+#> [1] "Grassland/Herbaceous Percentage 2019"
 ```
 
 Users can also filter available metrics by year, category, dataset, and AOI using `sc_get_metric_names()` and `lc_get_metric_names()` (Table \ref{tab:metrics-table}).
