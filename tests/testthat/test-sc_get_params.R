@@ -20,18 +20,10 @@ test_that("sc_get_params for region parameters", {
 
 test_that("sc_get_params for metric_names parameters", {
   testthat::skip_on_cran()
-<<<<<<< HEAD
-  
   params <- sc_get_params(param = "metric_names")
   skip_if_api_unavailable(params, "StreamCat metric_names API")
-  
   expect_type(params, "character")
   expect_gt(length(params), 900)
-=======
-  params <- sc_get_params(param='metric_names')
-  expect_true(exists("params"))
-  expect_gt(length(params),900)
->>>>>>> origin/master
 })
 
 test_that("sc_get_params for variable_info parameters", {
