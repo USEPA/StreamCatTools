@@ -33,7 +33,22 @@ lc_get_params <- function(param = NULL) {
   SOURCE_NAME <- SOURCE_URL <- UUID <- DATE_DOWNLOADED <- NULL
   DSNAME <- NULL
   result <- tryCatch({
-    resp <- jsonlite::fromJSON("https://api.epa.gov/StreamCat/lakes/metrics")$items
+    resp <-  httr2::request(
+      "https://api.epa.gov/StreamCat/lakes/metrics"
+    ) |>
+      httr2::req_throttle(rate = 30 / 60) |>
+      httr2::req_timeout(seconds = 60) |>
+      httr2::req_retry(
+        max_tries = 3,
+        retry_on_failure = TRUE,
+        is_transient = function(resp) {
+          httr2::resp_status(resp) %in% c(429, 502, 503, 504)
+        }
+      ) |>
+      httr2::req_perform() |>
+      httr2::resp_body_json(simplifyVector = TRUE)
+    
+    resp <- resp$items
     if (param=='aoi'){
       params <- resp$areas_of_interest[[1]]$id
       params <- params[order(params)]

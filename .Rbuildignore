@@ -12,4 +12,9 @@
 ^revdep$
 ^LICENSE\.md$
 ^CITATION\.cff$
+<<<<<<< HEAD
 ^\.posit$
+^inst/extdata/JOSS$
+=======
+^\.posit$
+>>>>>>> origin/master

@@ -1,3 +1,22 @@
+<<<<<<< HEAD
+This is a corrective update from 0.12.1 to 0.12.2.
+
+CRAN's oldrel macOS checks reported an undefined-function NOTE and test
+errors because messageCondition() is unavailable in those R versions.
+The metric-name diagnostic helper now uses simpleMessage(), preserving
+its custom condition class and metadata without requiring a newer R
+version.
+
+This release also adds throttling, a request timeout, and retries to the
+StreamCat and LakeCat parameter-catalog requests. Requests retry connection
+failures and HTTP 429, 502, 503, and 504 responses up to three total attempts,
+using backoff and Retry-After when supplied. These changes address
+intermittent failures observed through the public EPA API endpoint.
+
+The StreamCat metric-name integration test now uses the existing
+service-availability skip helper when the API returns no data, while
+retaining its assertions for successful responses.
+=======
 ## Resubmission
 
 This is a resubmission of 0.12.1. Thank you for the automatic pretest feedback. I have addressed both items:
@@ -30,6 +49,7 @@ Changes include:
   and updated citation and package metadata.
 
 See NEWS.md for details.
+>>>>>>> origin/master
 
 ## Test environments
 

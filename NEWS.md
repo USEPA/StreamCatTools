@@ -1,7 +1,22 @@
+<<<<<<< HEAD
+# StreamCatTools 0.12.2
+
+## Bug fixes
+
+-   Metric-name diagnostics now use a condition constructor compatible 
+    with older supported R versions, fixing the NOTE and test errors 
+    reported by CRAN's oldrel macOS checks.
+
 # StreamCatTools 0.12.1
 
 ## Bug fixes and behavior changes
 
+=======
+# StreamCatTools 0.12.1
+
+## Bug fixes and behavior changes
+
+>>>>>>> origin/master
 -   `lc_get_data()` now rejects `showPctFull` with `metric = 'all'` before
     any network access, and the LakeCat COMID reference file is cached in the
     session temporary directory rather than a user-level directory.

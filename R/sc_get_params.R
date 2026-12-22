@@ -32,7 +32,22 @@ sc_get_params <- function(param = NULL) {
   SOURCE_NAME <- SOURCE_URL <- UUID <- DATE_DOWNLOADED <- NULL
   DSNAME <- NULL
   result <- tryCatch({
-    resp <- jsonlite::fromJSON("https://api.epa.gov/StreamCat/streams/metrics")$items
+    resp <- httr2::request(
+      "https://api.epa.gov/StreamCat/streams/metrics"
+    ) |>
+      httr2::req_throttle(rate = 30 / 60) |>
+      httr2::req_timeout(seconds = 60) |>
+      httr2::req_retry(
+        max_tries = 3,
+        retry_on_failure = TRUE,
+        is_transient = function(resp) {
+          httr2::resp_status(resp) %in% c(429, 502, 503, 504)
+        }
+      ) |>
+      httr2::req_perform() |>
+      httr2::resp_body_json(simplifyVector = TRUE)
+    
+    resp <- resp$items
     if (param=='aoi'){
       params <- strsplit(stringr::str_sub(resp$aoi_param_info[[1]]$options,2,-2),",")[[1]]
       params <- c(gsub(" ","", params),'other')
