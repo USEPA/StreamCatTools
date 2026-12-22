@@ -22,6 +22,6 @@ version: "0.11.0"
 =======
 url: "https://usepa.github.io/StreamCatTools/"
 license: "MIT"
-version: "0.12.1"
+version: "0.12.2"
 # After CRAN acceptance and the archive (Zenodo) release: add `doi:` and `date-released:`.
 >>>>>>> develop

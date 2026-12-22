@@ -1,5 +1,8 @@
 .metric_name_message <- function(text, missing) {
-  message(messageCondition(text, class = "streamcat_metric_name_message", missing = missing))
+  condition <- simpleMessage(text, call = NULL)
+  condition$missing <- missing
+  class(condition) <- c("streamcat_metric_name_message", class(condition))
+  message(condition)
 }
 
 .with_nni_catalog_check <- function(query) {

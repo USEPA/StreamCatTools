@@ -1,3 +1,11 @@
+# StreamCatTools 0.12.2
+
+## Bug fixes
+
+-   Metric-name diagnostics now use a condition constructor compatible 
+    with older supported R versions, fixing the NOTE and test errors 
+    reported by CRAN's oldrel macOS checks.
+
 # StreamCatTools 0.12.1
 
 ## Bug fixes and behavior changes
@@ -31,6 +39,11 @@
     consistently with a "Non-estimated" label in the legend, and panel titles
     use "million kg/year" units. `sc_plotnni()` also angles x-axis year labels
     so they no longer overlap.
+-   `sc_get_data()` and `lc_get_data()` now accept state abbreviations regardless of case, including in multi-state requests.
+-   `lc_get_nni()` and `sc_get_nni()` no longer report a metric-name mismatch when the response contains the NNI metrics missing from the API catalog.
+-   `sc_get_data()` now identifies malformed selectors and empty metric results, and warns when only some requested COMIDs are returned.
+-   `sc_get_comid()` fixes issues with underlying service and empty responses
+-   `sc_get_nlcd()` rejects requests containing any unsupported year and lists all supported years, including 2016.
 
 ## Documentation, tests and maintenance
 
